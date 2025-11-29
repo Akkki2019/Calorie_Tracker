@@ -1,0 +1,6 @@
+﻿# Sensitive files
+.env
+**/.env
+**/config.py
+*.env
+config.py
