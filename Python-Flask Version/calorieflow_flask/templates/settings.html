@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Target</h1>
+
+<form method="POST">
+    <label>Daily Calorie Target</label>
+    <input type="number" name="daily_target" value="{{ target }}" required>
+
+    <button type="submit">Save Target</button>
+</form>
+
+{% endblock %}

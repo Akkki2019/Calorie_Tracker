@@ -1,0 +1,305 @@
+/* ------------------------------ */
+/* Base Styling                   */
+/* ------------------------------ */
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* ------------------------------ */
+/* Navigation Bar                 */
+/* ------------------------------ */
+
+nav {
+    background: #2c2c2c;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.nav-title {
+    color: #fff;
+    font-weight: 600;
+    font-size: 18px;
+    margin-right: 30px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #4caf50;
+}
+
+/* ------------------------------ */
+/* Main Container                 */
+/* ------------------------------ */
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* ------------------------------ */
+/* Headings                       */
+/* ------------------------------ */
+
+h1, h2 {
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #2c2c2c;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+/* ------------------------------ */
+/* Progress Card                  */
+/* ------------------------------ */
+
+.progress-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+}
+
+.progress-text {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2c2c2c;
+    margin-bottom: 12px;
+}
+
+/* Progress Bar */
+.progress-bar {
+    width: 100%;
+    height: 14px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 14px;
+    background: #4caf50;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* ------------------------------ */
+/* Forms                          */
+/* ------------------------------ */
+
+form {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 500px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+}
+
+form label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+    color: #2c2c2c;
+    font-size: 14px;
+}
+
+form input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: #2c2c2c;
+    color: #fff;
+    margin-bottom: 18px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+form input::placeholder {
+    color: #999;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #4caf50;
+}
+
+form button {
+    width: 100%;
+    background: #4caf50;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+form button:hover {
+    background: #45a049;
+}
+
+/* ------------------------------ */
+/* Meal List Cards                */
+/* ------------------------------ */
+
+.meal-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.meal-list li {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.meal-list li strong {
+    font-size: 16px;
+    color: #2c2c2c;
+}
+
+.meal-list li span {
+    font-size: 14px;
+    color: #666;
+}
+
+.meal-list form {
+    margin: 0;
+}
+
+.actions-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+    background: #4caf50;
+    transition: opacity 0.2s ease;
+}
+
+.btn.secondary {
+    background: #3f51b5;
+}
+
+.btn.danger {
+    background: #e53935;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* ------------------------------ */
+/* Food List                      */
+/* ------------------------------ */
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    background: white;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    color: #2c2c2c;
+}
+
+.daily-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.daily-table th,
+.daily-table td {
+    padding: 14px 16px;
+    text-align: left;
+}
+
+.daily-table thead {
+    background: #2c2c2c;
+    color: white;
+}
+
+.daily-table tbody tr:nth-child(odd) {
+    background: #fff;
+}
+
+.daily-table tbody tr:nth-child(even) {
+    background: #f5f5f5;
+}
+
+.daily-table tbody tr td:last-child {
+    font-weight: 600;
+    color: #2c2c2c;
+}
+
+/* ------------------------------ */
+/* Footer                         */
+/* ------------------------------ */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #999;
+    margin-top: 40px;
+    font-size: 12px;
+}
+
+/* ------------------------------ */
+/* General Text                   */
+/* ------------------------------ */
+
+p {
+    color: #666;
+    line-height: 1.6;
+}

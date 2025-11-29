@@ -1,0 +1,12 @@
+[
+    { "name": "Rice (1 cup cooked)", "calories": 206 },
+    { "name": "Apple (medium)", "calories": 95 },
+    { "name": "Banana (medium)", "calories": 105 },
+    { "name": "Boiled Potato (1 medium)", "calories": 161 },
+    { "name": "Paneer (100g)", "calories": 265 },
+    { "name": "Dal (1 cup)", "calories": 198 },
+    { "name": "Chapati (1 medium)", "calories": 120 },
+    { "name": "Egg (1 large)", "calories": 72 },
+    { "name": "Milk (1 cup)", "calories": 103 },
+    { "name": "Oats (1/2 cup dry)", "calories": 150 }
+]

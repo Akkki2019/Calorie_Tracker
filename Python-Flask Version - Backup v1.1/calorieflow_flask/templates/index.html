@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Today's Calories</h1>
+
+<div class="progress-card">
+    <div class="progress-text">{{ total }} / {{ target }} kcal</div>
+    <div class="progress-bar" style="--progress: {{ percent }}%;">
+        <div class="progress-fill"></div>
+    </div>
+</div>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Meals Today</h2>
+        <form method="POST" action="{{ url_for('reset_today') }}">
+            <button type="submit" class="btn compact danger">Reset Today's Meals</button>
+        </form>
+    </div>
+
+    {% if meals %}
+    <ul class="meal-list">
+        {% for m in meals %}
+        <li>
+            <div class="meal-info">
+                <strong>{{ m.name }}</strong>
+                <span>{{ m.calories|int }} &times; {{ m.quantity|float }} = {{ (m.calories|int * m.quantity|float)|int }} kcal</span>
+            </div>
+            {% if m.id %}
+            <form method="POST" action="{{ url_for('delete_meal', meal_id=m.id) }}">
+                <button type="submit" class="btn compact danger">Remove</button>
+            </form>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No meals logged today.</p>
+    {% endif %}
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Day Wise Intake</h2>
+    </div>
+    {% if daily_totals %}
+    <table class="daily-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Total Calories</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in daily_totals %}
+            <tr>
+                <td>{{ entry.date }}</td>
+                <td>{{ entry.calories }} kcal</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No historical data yet.</p>
+    {% endif %}
+</section>
+
+{% endblock %}

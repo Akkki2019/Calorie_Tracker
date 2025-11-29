@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Add New Meal</h1>
+
+<form method="POST">
+    <label>Food Name:</label>
+    <input type="text" name="name" id="name" required>
+
+    <label>Calories:</label>
+    <input type="number" name="calories" id="calories" min="1" required>
+
+    <label>Quantity:</label>
+    <input type="number" step="1" name="quantity" min="1" value="1" required>
+
+    <button type="submit">Add Meal</button>
+</form>
+
+<h2>Food List</h2>
+<ul>
+    {% for f in food_db %}
+    <li>{{ f.name }} - {{ f.calories }} kcal</li>
+    {% endfor %}
+</ul>
+
+<script>
+document.getElementById('name').addEventListener('blur', async function() {
+    const foodName = this.value.trim();
+    const calorieInput = document.getElementById('calories');
+    
+    if (!foodName) return; // Skip if empty
+    if (calorieInput.value && calorieInput.value !== '0') return; // Skip if already filled
+    
+    try {
+        const response = await fetch(`/api/estimate-calories?food=${encodeURIComponent(foodName)}`);
+        const data = await response.json();
+        
+        if (data.calories) {
+            calorieInput.value = data.calories;
+            console.log(`✓ Calories filled: ${data.calories} (${data.source})`);
+        }
+    } catch (error) {
+        console.error('Could not fetch calories:', error);
+    }
+});
+</script>
+
+{% endblock %}
