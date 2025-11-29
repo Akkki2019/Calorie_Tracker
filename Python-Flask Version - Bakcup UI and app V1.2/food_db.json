@@ -1,0 +1,54 @@
+[
+    {
+        "name": "poha",
+        "calories": 180
+    },
+    {
+        "id": "8e369e29-feff-417e-a41b-5483c94c7292",
+        "name": "bhel",
+        "calories": 120,
+        "added_at": "2025-11-28 10:54:11"
+    },
+    {
+        "id": "2d879206-24a4-48e2-a563-b0577baf33ac",
+        "name": "lassi",
+        "calories": 80,
+        "added_at": "2025-11-28 10:54:57"
+    },
+    {
+        "id": "9ae403e7-1b58-4e3c-9c4a-feaecea7bb81",
+        "name": "pav bhaji",
+        "calories": 240,
+        "added_at": "2025-11-28 10:55:23"
+    },
+    {
+        "id": "3ddcd247-1d5b-4eb8-af58-d4942e6a503f",
+        "name": "panner chilli",
+        "calories": 240,
+        "added_at": "2025-11-28 11:00:14"
+    },
+    {
+        "id": "19ded6c4-9dc7-4a9d-8af9-e60352f3fa4c",
+        "name": "chiken",
+        "calories": 1300,
+        "added_at": "2025-11-28 11:00:57"
+    },
+    {
+        "id": "e333eaf5-bf09-497d-83bd-74d314a007ee",
+        "name": "dosa",
+        "calories": 80,
+        "added_at": "2025-11-28 11:43:44"
+    },
+    {
+        "id": "b0685d83-af18-4f9f-8bcf-749014d2194a",
+        "name": "dudh",
+        "calories": 100,
+        "added_at": "2025-11-28 12:01:51"
+    },
+    {
+        "id": "b5479065-79ea-45f6-8b86-bd76125c2704",
+        "name": "chai",
+        "calories": 50,
+        "added_at": "2025-11-28 12:02:12"
+    }
+]

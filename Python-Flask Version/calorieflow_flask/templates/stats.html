@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h1 style="margin: 0;">📊 Statistics</h1>
+    </div>
+
+    <!-- View Tabs -->
+    <div style="display: flex; gap: 12px; margin-bottom: 24px; padding: 8px; background: #f0f0f0; border-radius: 10px; width: fit-content;">
+        <a href="{{ url_for('stats', view='day') }}" class="view-tab {% if view == 'day' %}active{% endif %}" style="padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all .2s; {% if view == 'day' %}background: #667eea; color: white;{% else %}color: #666; background: transparent;{% endif %}">📅 Day</a>
+        <a href="{{ url_for('stats', view='week') }}" class="view-tab {% if view == 'week' %}active{% endif %}" style="padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all .2s; {% if view == 'week' %}background: #667eea; color: white;{% else %}color: #666; background: transparent;{% endif %}">📈 Week</a>
+        <a href="{{ url_for('stats', view='month') }}" class="view-tab {% if view == 'month' %}active{% endif %}" style="padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all .2s; {% if view == 'month' %}background: #667eea; color: white;{% else %}color: #666; background: transparent;{% endif %}">📅 Month</a>
+    </div>
+
+    <!-- Period Label -->
+    <div style="text-align: center; margin-bottom: 20px;">
+        <h2 style="margin: 0; color: #333;">{{ label }}</h2>
+    </div>
+
+    <!-- Key Stats -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 30px;">
+        <div style="padding: 16px; background: linear-gradient(135deg, #667eea, #4656e6); color: white; border-radius: 12px; box-shadow: 0 8px 20px rgba(69,86,230,0.15);">
+            <div style="font-size: 12px; opacity: 0.9; margin-bottom: 8px;">Total Calories</div>
+            <div style="font-size: 28px; font-weight: 700;">{{ total }}</div>
+            <div style="font-size: 11px; opacity: 0.8; margin-top: 4px;">kcal</div>
+        </div>
+
+        <div style="padding: 16px; background: linear-gradient(135deg, #764ba2, #667eea); color: white; border-radius: 12px; box-shadow: 0 8px 20px rgba(118,75,162,0.15);">
+            <div style="font-size: 12px; opacity: 0.9; margin-bottom: 8px;">Daily Average</div>
+            <div style="font-size: 28px; font-weight: 700;">{{ avg }}</div>
+            <div style="font-size: 11px; opacity: 0.8; margin-top: 4px;">kcal/day</div>
+        </div>
+
+        <div style="padding: 16px; background: linear-gradient(135deg, #28a745, #20c997); color: white; border-radius: 12px; box-shadow: 0 8px 20px rgba(40,167,69,0.15);">
+            <div style="font-size: 12px; opacity: 0.9; margin-bottom: 8px;">Days Target Met</div>
+            <div style="font-size: 28px; font-weight: 700;">{{ achieved }}/{{ chart_data|length }}</div>
+            <div style="font-size: 11px; opacity: 0.8; margin-top: 4px;">days</div>
+        </div>
+    </div>
+
+    <!-- Chart -->
+    <div style="padding: 20px; background: #f8f9fa; border-radius: 12px; margin-bottom: 30px; border: 1px solid #eef2f7;">
+        <h3 style="margin: 0 0 16px 0; color: #333;">Daily Breakdown</h3>
+        <div style="display: flex; align-items: flex-end; justify-content: space-around; height: 250px; gap: 8px;">
+            {% for day in chart_data %}
+            <div style="display: flex; flex-direction: column; align-items: center; flex: 1; gap: 8px;">
+                <div style="width: 100%; background: {% if day.target_met %}linear-gradient(180deg, #667eea, #4656e6){% else %}linear-gradient(180deg, #ff6b81, #dc3545){% endif %}; border-radius: 6px; height: {% if day.calories > 0 %}{{ (day.calories / target * 200)|int }}px{% else %}10px{% endif %}; min-height: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: all .2s;" title="{{ day.calories }} kcal"></div>
+                <div style="font-size: 11px; color: #666; font-weight: 600;">{{ day.day }}</div>
+                <div style="font-size: 9px; color: #999;">{{ day.calories }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="margin-top: 16px; text-align: center; font-size: 12px; color: #999;">
+            Target line: {{ target }} kcal
+        </div>
+    </div>
+
+    <!-- Legend -->
+    <div style="display: flex; gap: 24px; padding: 16px; background: #fbfdff; border-radius: 10px; border: 1px solid #eef2f7;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 16px; height: 16px; background: linear-gradient(180deg, #667eea, #4656e6); border-radius: 4px;"></div>
+            <span style="font-size: 13px; color: #666;">Target Met</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 16px; height: 16px; background: linear-gradient(180deg, #ff6b81, #dc3545); border-radius: 4px;"></div>
+            <span style="font-size: 13px; color: #666;">Over Target</span>
+        </div>
+    </div>
+
+    <!-- Daily Target Reminder -->
+    <div style="margin-top: 20px; padding: 14px; background: linear-gradient(135deg, rgba(102,126,234,0.05), rgba(118,75,162,0.05)); border-radius: 10px; border-left: 4px solid #667eea;">
+        <p style="margin: 0; color: #666; font-size: 13px;">
+            <strong>Your Daily Target:</strong> <span style="color: #667eea; font-weight: 700;">{{ target }} kcal</span>
+            <a href="{{ url_for('settings') }}" style="color: #667eea; text-decoration: none; margin-left: 12px; font-weight: 600;">Change</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

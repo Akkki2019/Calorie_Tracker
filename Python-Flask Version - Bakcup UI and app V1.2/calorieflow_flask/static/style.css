@@ -1,0 +1,339 @@
+/* =============================== */
+/* Soft Aura Calorie Tracker Theme */
+/* =============================== */
+
+:root {
+    --bg: #f7f8fb;
+    --surface: #ffffff;
+    --surface-alt: #f0f4ff;
+    --text: #1f2a37;
+    --muted: #6b7280;
+    --primary: #6c63ff;
+    --primary-soft: #8b7bff;
+    --accent: #30cfd0;
+    --danger: #ff6b6b;
+    --shadow: 0 15px 35px rgba(80, 96, 130, 0.18);
+    --radius-lg: 26px;
+    --radius-md: 18px;
+    --radius-sm: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Poppins', sans-serif;
+    background: radial-gradient(circle at top left, #eef2ff, #fdfbfb 55%);
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text);
+}
+
+/* -------- NAVIGATION -------- */
+
+nav {
+    background: var(--surface);
+    border-bottom: 1px solid rgba(108, 99, 255, 0.15);
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 10px 30px rgba(108, 99, 255, 0.08);
+}
+
+.nav-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.4px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* -------- LAYOUT -------- */
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+}
+
+h1, h2 {
+    margin: 0 0 24px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 34px;
+}
+
+h2 {
+    font-size: 24px;
+}
+
+/* -------- CARDS -------- */
+
+.progress-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    box-shadow: var(--shadow);
+    margin-bottom: 32px;
+}
+
+.progress-card.over-target {
+    border: 2px solid rgba(255, 107, 107, 0.35);
+    box-shadow: 0 20px 35px rgba(255, 107, 107, 0.2);
+}
+
+.progress-text {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 18px;
+    border-radius: 50px;
+    background: rgba(108, 99, 255, 0.12);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 0.4s ease;
+    width: var(--progress, 0%);
+}
+
+.target-alert {
+    background: rgba(255, 107, 107, 0.12);
+    color: var(--danger);
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* -------- BUTTONS -------- */
+
+.btn,
+form button {
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 12px 22px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(120deg, var(--primary), var(--primary-soft));
+    box-shadow: 0 12px 25px rgba(108, 99, 255, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover,
+form button:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 20px 30px rgba(108, 99, 255, 0.25);
+}
+
+.btn.danger,
+.btn.secondary.danger {
+    background: linear-gradient(120deg, #ff8a8a, var(--danger));
+    box-shadow: 0 12px 25px rgba(255, 107, 107, 0.25);
+}
+
+.btn.compact {
+    padding: 9px 18px;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 8px 18px rgba(255, 107, 107, 0.25);
+}
+
+/* -------- FORMS -------- */
+
+form {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow);
+    margin-bottom: 36px;
+}
+
+form label {
+    font-weight: 500;
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+}
+
+form input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(108, 99, 255, 0.2);
+    background: #f9f9ff;
+    margin-bottom: 20px;
+    font-size: 15px;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+    color: var(--text);
+}
+
+form input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+}
+
+form button {
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.panel {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 36px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+/* -------- MEALS LIST -------- */
+
+.meal-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.meal-list li {
+    background: var(--surface-alt);
+    border-radius: var(--radius-md);
+    padding: 18px 24px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: center;
+}
+
+.meal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.meal-list li strong {
+    font-size: 17px;
+}
+
+.meal-list li span {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.meal-list form {
+    margin: 0;
+}
+
+.meal-list form,
+.panel-header form {
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+}
+
+.meal-list form button,
+.actions-row form button {
+    width: auto;
+    letter-spacing: normal;
+}
+
+/* -------- TABLE -------- */
+
+.daily-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.daily-table th,
+.daily-table td {
+    padding: 16px 18px;
+    text-align: left;
+}
+
+.daily-table thead {
+    background: var(--surface-alt);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.daily-table tbody tr:nth-child(even) {
+    background: rgba(108, 99, 255, 0.04);
+}
+
+.daily-table tbody tr.over-target-row {
+    background: rgba(255, 107, 107, 0.12);
+    color: var(--danger);
+}
+
+.daily-table tbody td:last-child {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.daily-table tbody tr.over-target-row td {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+/* -------- GENERIC TEXT -------- */
+
+p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    color: rgba(31, 42, 55, 0.5);
+    padding: 32px 0 40px;
+}

@@ -1,24 +1,19 @@
+# ============================================================
+#  CalorieFlow — Clean & Optimized Flask App
+# ============================================================
+
 from flask import Flask, render_template, request, redirect, jsonify
 import json
 import os
 from datetime import datetime
 import time
 import uuid
-import requests
-import re
 from dotenv import load_dotenv
-import os
+
+# ------------------------------------------------------------
+#  INITIAL SETUP
+# ------------------------------------------------------------
 load_dotenv()
-
-HF_API_KEY = os.getenv("HF_API_KEY")
-
-from huggingface_hub import InferenceClient
-
-hf_client = InferenceClient(
-    model="Qwen/Qwen2.5-1.5B-Instruct",
-    token=HF_API_KEY
-)
-
 
 app = Flask(__name__)
 
@@ -28,45 +23,6 @@ app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 FOOD_DB_FILE = "food_db.json"
 MEALS_FILE = "meals.json"
 TARGET_FILE = "target.json"
-
-# HuggingFace API Configuration
-HF_API_TOKEN = os.getenv("HF_API_TOKEN", "your_token_here")
-HF_MODEL_URL = "https://api-inference.huggingface.co/models/mistral-community/Mistral-7B-Instruct-v0.1"
-
-#  --------Loading LLM Function ---------
-def get_calories_from_llm(food_name):
-    """Query HuggingFace LLM using the InferenceClient."""
-    try:
-        prompt = f'Estimate calories for the food item: "{food_name}". Respond with ONLY a number. Example: 250'
-
-        result = hf_client.text_generation(
-            prompt,
-            max_new_tokens=15,
-            temperature=0.1,
-            do_sample=False
-        )
-
-        # result from huggingface_hub InferenceClient can be dict/list; handle common shapes
-        raw = ""
-        if isinstance(result, dict):
-            raw = result.get("generated_text", "") or result.get("text", "")
-        elif isinstance(result, list) and len(result) and isinstance(result[0], dict):
-            raw = result[0].get("generated_text", "") or result[0].get("text", "")
-        else:
-            raw = str(result)
-
-        raw = raw.strip()
-
-        # Extract first number found
-        import re
-        m = re.search(r'\d+', raw)
-        if m:
-            return int(m.group(0))
-        return None
-
-    except Exception as e:
-        print("HF LLM ERROR:", e)
-        return None
 
 
 # ---------- Load or init JSON files ----------
@@ -81,27 +37,6 @@ def load_json(file, default):
 def save_json(file, data):
     with open(file, "w") as f:
         json.dump(data, f, indent=4)
-
-@app.route("/api/estimate-calories")
-def estimate_calories_api():
-    """AJAX endpoint to get estimated calories from LLM (with local DB fallback)."""
-    food_name = request.args.get("food", "").strip()
-    if not food_name:
-        return jsonify({"error": "No food name provided"}), 400
-
-    # Local DB lookup
-    food_db = load_json(FOOD_DB_FILE, [])
-    for food in food_db:
-        if food.get("name", "").lower() == food_name.lower():
-            return jsonify({"calories": food.get("calories"), "source": "local"})
-
-    # LLM fallback
-    calories = get_calories_from_llm(food_name)
-    if calories is not None:
-        return jsonify({"calories": calories, "source": "llm"})
-    return jsonify({"error": "Could not estimate calories"}), 400
-
-
 
 
 # Add timestamp to all templates for cache busting
@@ -241,62 +176,6 @@ def reset_today():
     updated = [m for m in meals if m.get("date") != today]
     save_json(MEALS_FILE, updated)
     return redirect("/")
-
-
-def get_calories_from_llm(food_name):
-    """Query HuggingFace LLM using the InferenceClient."""
-    try:
-        prompt = f'Estimate calories for the food item: "{food_name}". Respond with ONLY a number. Example: 250'
-
-        result = hf_client.text_generation(
-            prompt,
-            max_new_tokens=15,
-            temperature=0.1,
-            do_sample=False
-        )
-
-        # result from huggingface_hub InferenceClient can be dict/list; handle common shapes
-        raw = ""
-        if isinstance(result, dict):
-            raw = result.get("generated_text", "") or result.get("text", "")
-        elif isinstance(result, list) and len(result) and isinstance(result[0], dict):
-            raw = result[0].get("generated_text", "") or result[0].get("text", "")
-        else:
-            raw = str(result)
-
-        raw = raw.strip()
-
-        # Extract first number found
-        import re
-        m = re.search(r'\d+', raw)
-        if m:
-            return int(m.group(0))
-        return None
-
-    except Exception as e:
-        print("HF LLM ERROR:", e)
-        return None
-
-
-
-@app.route("/api/estimate-calories")
-def estimate_calories():
-    """AJAX endpoint to get estimated calories from LLM (with local DB fallback)."""
-    food_name = request.args.get("food", "").strip()
-    if not food_name:
-        return jsonify({"error": "No food name provided"}), 400
-
-    # Local DB lookup
-    food_db = load_json(FOOD_DB_FILE, [])
-    for food in food_db:
-        if food.get("name", "").lower() == food_name.lower():
-            return jsonify({"calories": food.get("calories"), "source": "local"})
-
-    # LLM fallback
-    calories = get_calories_from_llm(food_name)
-    if calories is not None:
-        return jsonify({"calories": calories, "source": "llm"})
-    return jsonify({"error": "Could not estimate calories"}), 400
 
 
 # ---------- Start server ----------

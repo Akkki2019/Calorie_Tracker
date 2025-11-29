@@ -1,25 +1,116 @@
 {% extends "base.html" %}
+
+{% block head %}
+<style>
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #007bff;
+        color: white;
+        padding: 20px 30px;
+        border-radius: 8px;
+        margin-bottom: 40px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    
+    .navbar h1 {
+        margin: 0;
+        font-size: 28px;
+        flex: 1;
+    }
+    
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        justify-content: flex-end;
+    }
+    
+    .user-info span {
+        font-size: 16px;
+        white-space: nowrap;
+    }
+    
+    .navbar-buttons {
+        display: flex;
+        gap: 15px;
+    }
+    
+    .settings-btn, .logout-btn {
+        padding: 10px 20px;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    
+    .settings-btn {
+        background-color: rgba(255,255,255,0.2);
+    }
+    
+    .settings-btn:hover {
+        background-color: rgba(255,255,255,0.3);
+    }
+    
+    .logout-btn {
+        background-color: #dc3545;
+    }
+    
+    .logout-btn:hover {
+        background-color: #c82333;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 
-<h1>Today's Calories</h1>
+<!-- Page title -->
+<h1>CalorieFlow</h1>
 
+<!-- Progress / Total -->
 <div class="progress-card {% if over_target %}over-target{% endif %}">
-    <div class="progress-text">
-        {{ total }} / {{ target }} kcal
-        {% if over_target %}
-            <span class="target-alert">Over target!</span>
-        {% endif %}
-    </div>
-    <div class="progress-bar" style="--progress: {{ percent }}%;">
-        <div class="progress-fill"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div>
+            <div class="progress-text">{{ total }} / {{ target }} kcal</div>
+            <div style="margin-top:8px;">
+                {% if over_target %}
+                    <span class="target-alert" style="background: rgba(255,200,200,0.25); color:#b22222;">⚠️ Over target</span>
+                {% elif total > (target * 0.8) %}
+                    <span class="target-alert" style="background: rgba(255,244,200,0.25); color:#b56900;">⚡ Close to target</span>
+                {% else %}
+                    <span class="target-alert" style="background: rgba(220,255,230,0.25); color:#1e8f4b;">✅ Good</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div style="min-width:180px; width:40%;">
+            <div class="progress-bar" style="--progress: {{ percent }}%;">
+                <div class="progress-fill" style="width: {{ percent }}%;"></div>
+            </div>
+            <div style="font-size:13px; color:rgba(255,255,255,0.9); margin-top:8px; text-align:right;">
+                {{ percent }}%
+            </div>
+        </div>
     </div>
 </div>
 
+<!-- Meals Today -->
 <section class="panel">
     <div class="panel-header">
         <h2>Meals Today</h2>
-        <form method="POST" action="{{ url_for('reset_today') }}">
-            <button type="submit" class="btn compact danger">Reset Today's Meals</button>
+
+        <!-- Reset today's meals -->
+        <form method="POST" action="{{ url_for('reset_today') }}" style="display:inline;">
+            <button type="submit" class="btn compact danger" onclick="return confirm('Are you sure you want to reset today\\'s meals?');">
+                <span class="icon">🔄</span> Reset
+            </button>
         </form>
     </div>
 
@@ -29,44 +120,27 @@
         <li>
             <div class="meal-info">
                 <strong>{{ m.name }}</strong>
-                <span>{{ m.calories|int }} &times; {{ m.quantity|float }} = {{ (m.calories|int * m.quantity|float)|int }} kcal</span>
+                <span class="meal-details">
+                    {{ m.calories|int }} kcal × {{ m.quantity|int }} = 
+                    <strong>{{ (m.calories|int * m.quantity|int) }} kcal</strong>
+                </span>
             </div>
+
+            <!-- Remove single meal -->
             {% if m.id %}
-            <form method="POST" action="{{ url_for('delete_meal', meal_id=m.id) }}">
-                <button type="submit" class="btn compact danger">Remove</button>
+            <form method="POST" action="{{ url_for('delete_meal', meal_id=m.id) }}" style="display:inline;">
+                <button type="submit" class="btn compact danger" onclick="return confirm('Delete this meal?');">
+                    <span class="icon">🗑️</span> Remove
+                </button>
             </form>
             {% endif %}
         </li>
         {% endfor %}
     </ul>
     {% else %}
-    <p>No meals logged today.</p>
-    {% endif %}
-</section>
-
-<section class="panel">
-    <div class="panel-header">
-        <h2>Daily Calories</h2>
-    </div>
-    {% if daily_totals %}
-    <table class="daily-table">
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th>Total Calories</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for entry in daily_totals %}
-            <tr class="{% if entry.calories > target %}over-target-row{% endif %}">
-                <td>{{ entry.date }}</td>
-                <td>{{ entry.calories }} kcal</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-    {% else %}
-    <p>No historical data yet.</p>
+    <p style="text-align: center; color: #666; padding: 20px;">
+        📭 No meals logged today. Go to <a href="{{ url_for('add') }}">Add Meal</a> to get started
+    </p>
     {% endif %}
 </section>
 

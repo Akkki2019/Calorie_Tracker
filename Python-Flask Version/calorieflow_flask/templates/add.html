@@ -1,47 +1,116 @@
 {% extends "base.html" %}
 {% block content %}
 
-<h1>Add New Meal</h1>
+<div class="card">
+    <h1>Add New Meal</h1>
 
-<form method="POST">
-    <label>Food Name:</label>
-    <input type="text" name="name" id="name" required>
+    <form id="addMealForm" method="POST" class="meal-form" autocomplete="off">
+        <div class="form-row">
+            <label>
+                Food Name
+                <input type="text" name="name" id="name" required placeholder="e.g. Pav Bhaji">
+            </label>
 
-    <label>Calories:</label>
-    <input type="number" name="calories" id="calories" min="1" required>
+            <label>
+                Calories (kcal)
+                <input type="number" name="calories" id="calories" step="1" min="1" required placeholder="240">
+            </label>
 
-    <label>Quantity:</label>
-    <input type="number" step="1" name="quantity" min="1" value="1" required>
+            <label style="min-width:100px;">
+                Quantity
+                <input type="number" name="quantity" id="quantity" min="1" value="1" required>
+            </label>
 
-    <button type="submit">Add Meal</button>
-</form>
+            <button type="submit" class="btn primary" style="align-self:flex-end;">
+                <span class="icon">➕</span> Add Meal
+            </button>
+        </div>
+    </form>
 
-<h2>Food List</h2>
-<ul>
-    {% for f in food_db %}
-    <li>{{ f.name }} - {{ f.calories }} kcal</li>
-    {% endfor %}
-</ul>
+    <h2 style="margin-top:18px;">Today's Meals</h2>
+    <ul id="todaysMeals" class="food-list">
+        {% if todays_meals %}
+            {% for m in todays_meals %}
+            <li class="food-item" data-id="{{ m.id }}">
+                <div class="food-left">
+                    <strong>{{ m.name }}</strong>
+                    <div class="muted">{{ m.calories }} kcal × {{ m.quantity }} = <strong>{{ (m.calories * m.quantity) }} kcal</strong></div>
+                    <div class="muted small">added {{ m.added_at }}</div>
+                </div>
+
+                <!-- Keep Remove button here so user can delete a meal from today's list -->
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <form method="POST" action="{{ url_for('delete_meal', meal_id=m.id) }}" style="margin:0;">
+                        <button type="submit" class="btn compact danger" onclick="return confirm('Delete this meal?');">
+                            <span class="icon">🗑️</span> Remove
+                        </button>
+                    </form>
+                </div>
+            </li>
+            {% endfor %}
+        {% else %}
+            <li class="food-item"><div class="food-left"><strong>No meals for today yet</strong><div class="muted">Add using the form above</div></div></li>
+        {% endif %}
+    </ul>
+</div>
 
 <script>
-document.getElementById('name').addEventListener('blur', async function() {
-    const foodName = this.value.trim();
-    const calorieInput = document.getElementById('calories');
-    
-    if (!foodName) return; // Skip if empty
-    if (calorieInput.value && calorieInput.value !== '0') return; // Skip if already filled
-    
-    try {
-        const response = await fetch(`/api/estimate-calories?food=${encodeURIComponent(foodName)}`);
-        const data = await response.json();
-        
-        if (data.calories) {
-            calorieInput.value = data.calories;
-            console.log(`✓ Calories filled: ${data.calories} (${data.source})`);
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('addMealForm');
+    const list = document.getElementById('todaysMeals');
+
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]); }
+
+    if (!form) return;
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const name = form.name.value.trim();
+        const calories = parseInt(form.calories.value || '0', 10);
+        const quantity = parseInt(form.quantity.value || '1', 10);
+        if (!name) { showToast('Enter food name','⚠️'); return; }
+        if (isNaN(calories) || calories < 1) { showToast('Calories must be 1 or more','⚠️'); return; }
+        if (isNaN(quantity) || quantity < 1) { showToast('Quantity must be at least 1','⚠️'); return; }
+
+        const payload = { name, calories, quantity };
+        try {
+            const res = await fetch(form.action || window.location.pathname, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                body: JSON.stringify(payload)
+            });
+            const ct = (res.headers.get('content-type')||'');
+            if (res.ok && ct.includes('application/json')) {
+                const data = await res.json();
+                if (data.success && data.meal) {
+                    const m = data.meal;
+                    // remove placeholder if present
+                    if (list.children.length === 1 && /no meals for today yet/i.test(list.textContent)) list.innerHTML = '';
+                    const li = document.createElement('li');
+                    li.className = 'food-item';
+                    li.dataset.id = m.id;
+                    li.innerHTML = `<div class="food-left">
+                        <strong>${escapeHtml(m.name)}</strong>
+                        <div class="muted">${escapeHtml(m.calories)} kcal × ${escapeHtml(m.quantity)} = <strong>${escapeHtml(m.calories * m.quantity)}</strong></div>
+                        <div class="muted small">added ${escapeHtml(m.added_at)}</div>
+                    </div>`;
+                    list.insertBefore(li, list.firstChild);
+                    form.name.value=''; form.calories.value=''; form.quantity.value=1;
+                    showToast(data.message || 'Meal added','✅');
+                } else {
+                    showToast(data.message || 'Could not add','❌');
+                }
+                return;
+            }
+            const txt = await res.text().catch(()=>'');
+
+            console.error('Unexpected response when adding meal:', res.status, txt);
+            showToast('Server error — check console','❌');
+        } catch (err) {
+            console.error('Fetch error:', err);
+            showToast('Network error — try again','⚠️');
         }
-    } catch (error) {
-        console.error('Could not fetch calories:', error);
-    }
+    });
 });
 </script>
 
